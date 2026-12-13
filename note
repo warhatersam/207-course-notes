@@ -1,0 +1,45 @@
+"==" compare reference
+"equals" does what the class defines, if not defined, default to comparing reference
+
+if not primitive, assinging two variables to the same object will result in aliasing.
+If the object is mutable, changing one of the variables will change the other
+
+
+private: within class
+package private: within the package
+protected: sub class, accross package
+
+
+Clean Architecture:
+
+view: implements the UI, buttons and listeners
+
+listerners call method in controller
+
+controller 1. Packages user input into InputData.
+           2. Has a method that calls the use case through InputBoundary.
+           class Controller {
+               private final InputBoundary useCase;
+
+               Controller(InputBoundary useCase) {
+                   this.useCase = useCase;
+               }
+
+               void addTask(String title) {
+                   InputData input = new InputData(title); // 1
+                   useCase.execute(input);                // 2
+               }
+           }
+
+InputBoundary is a interface that has the application business methods
+
+Use case interactor implements inputboundary
+1. it process the input data
+2. talk with data access interface, which is a interface implemented by data access. data access actually access the data base.
+3. it create output data and pass it to outputboundary
+
+outputboundary is a interface that's implemented by presenter
+presenter takes in output data and prepare view model for the things to be displayed
+
+view model stores thing to be displayed by view
+
